@@ -51,7 +51,7 @@ const gekozen=new Map();let tab="Heren";
 function lijst(){
  $("tabs").innerHTML=Object.keys(DIENSTEN).map(k=>`<button type="button" role="tab" aria-selected="${k===tab}">${k}</button>`).join("");
  $("list").setAttribute("aria-label",tab);
- $("list").innerHTML=DIENSTEN[tab].map(([n,p],i)=>`<label class="row"><input type="checkbox" data-i="${i}" ${gekozen.has(tab+i)?"checked":""}><span>${n}</span><b>${eur(p)}</b></label>`).join("");
+ $("list").innerHTML=DIENSTEN[tab].map(([n,p],i)=>`<label class="row"><input type="checkbox" data-i="${i}" ${gekozen.has(tab+i)?"checked":""}><span>${n}</span><b>${eur(p)}</b><i class="kies" aria-hidden="true"></i></label>`).join("");
 }
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.textContent;lijst();$("tabs").querySelector("[aria-selected=true]").focus()};
 $("list").onchange=e=>{const i=+e.target.dataset.i,[n,p]=DIENSTEN[tab][i];e.target.checked?gekozen.set(tab+i,{n:`${tab}: ${n[0].toLowerCase()+n.slice(1)}`,p}):gekozen.delete(tab+i);som()};
