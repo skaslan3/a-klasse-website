@@ -15,7 +15,7 @@ const zoom=(x,y,z)=>`&crop=focalpoint&fp-x=${x}&fp-y=${y}&fp-z=${z}`;
 const PANEEL=[
  ["Heren","1599011176306-4a96f1516d4d",900,1200,"",""],
  ["Dames","1629397685944-7073f5589754",1300,620,"",""],
- ["Nagels","1618606679166-7f313aa5b26f",700,620,zoom(.52,.42,1.25),""],
+ ["Nagels","1659391542239-9648f307c0b1",900,760,zoom(.42,.5,1),""],
  ["Ontharing","1519415387722-a1c3bbef716c",700,620,"",""]];
 PANEEL.forEach(([naam,id,w,h,extra])=>{
  const b=document.createElement("button");b.type="button";b.className="panel";
