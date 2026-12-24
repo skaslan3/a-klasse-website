@@ -75,33 +75,4 @@ $("ticket").onsubmit=e=>{e.preventDefault();
  const msg=`Hoi, ik wil graag een afspraak in Beverwijk.\n\n${[...gekozen.values()].map(x=>`- ${x.n} (${eur(x.p)})`).join("\n")}\nTotaal: ${eur(totaal())}${wens?`\nKapsel: ${wens}`:""}\n\nWanneer: ${$("dag").selectedOptions[0].text} om ${$("tijd").value}\nNaam: ${naam}`;
  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank","noopener")};
 
-/* ==== STRAAT: de etalage is verlicht als de zaak open is ==== */
-(()=>{
- const L=isOpen,ruit=L?"url(#licht)":"#1d2733",glas=L?"#ffd98f":"#27323f";
- const huis=(x,b,h,k,top)=>{let s=`<rect x="${x}" y="${460-h}" width="${b}" height="${h}" fill="${k}"/>`;
-  s+=top==="trap"?`<path d="M${x} ${460-h}h${b}v-20h-${b*.17}v-22h-${b*.17}v-22h-${b*.32}v22h-${b*.17}v22h-${b*.17}z" fill="${k}"/>`:top==="punt"?`<path d="M${x-6} ${460-h}L${x+b/2} ${460-h-74}L${x+b+6} ${460-h}z" fill="#10151e"/>`:`<rect x="${x-5}" y="${452-h}" width="${b+10}" height="12" fill="#e7dfd2"/>`;
-  const n=Math.floor(b/62);for(let j=0;j<Math.floor((h-150)/86);j++)for(let i=0;i<n;i++){const wx=x+(b-n*62)/2+i*62+13,wy=460-h+26+j*86,aan=(x*3+i*5+j*7)%4===0;s+=`<rect x="${wx-4}" y="${wy-4}" width="44" height="62" fill="#e7dfd2"/><rect x="${wx}" y="${wy}" width="36" height="54" fill="${aan?"#e9b660":"#1b2430"}"/><path d="M${wx+18} ${wy}v54M${wx} ${wy+18}h36" stroke="#e7dfd2" stroke-width="3"/>`}
-  return s};
- const pui=(x,b,k)=>`<rect x="${x+10}" y="352" width="${b-20}" height="108" fill="#1a222d"/><path d="M${x+4} 352h${b-8}l10 26h-${b+12}z" fill="${k}"/><path d="M${x+b*.6} 380v80" stroke="#39434f" stroke-width="5"/>`;
- const stoel=x=>`<g transform="translate(${x} 0)" fill="${L?"#3a1a14":"#131a23"}"><rect x="-17" y="378" width="34" height="42" rx="7"/><rect x="-9" y="366" width="18" height="12" rx="4"/><rect x="-23" y="414" width="46" height="11" rx="5"/><rect x="-3" y="424" width="6" height="22"/><rect x="-15" y="444" width="30" height="6" rx="3"/></g><circle cx="${x}" cy="350" r="17" fill="${L?"#fff3d6":"#303c49"}" stroke="#c8923a" stroke-width="3"/>`;
- $("street").innerHTML=`<svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tekening van de Breestraat met de kapsalon in het midden">
- <defs><linearGradient id="licht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b5"/><stop offset="1" stop-color="#e8a94a"/></linearGradient>
- <radialGradient id="gloed"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
- <pattern id="steen" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h24M0 6h24M6 0v6M18 6v6" stroke="#000" stroke-opacity=".2" stroke-width="1"/></pattern>
- <pattern id="paal" width="20" height="26" patternUnits="userSpaceOnUse" patternTransform="skewY(-28)"><rect width="20" height="26" fill="#f1f4f3"/><rect width="20" height="9" fill="#b3233a"/><rect y="13" width="20" height="8" fill="#3d5f8f"/></pattern></defs>
- <circle cx="1190" cy="62" r="30" fill="#f4e7c4"/>
- ${huis(-30,210,300,"#54332b")}${pui(-30,210,"#5f7a86")}${huis(180,170,350,"#6d6a5f","trap")}${pui(180,170,"#7c5a24")}${huis(350,150,280,"#7b4030","punt")}${pui(350,150,"#40594c")}
- ${huis(940,160,330,"#5b5f68")}${pui(940,160,"#8a5a2b")}${huis(1100,190,290,"#6b3a2d","trap")}${pui(1100,190,"#4c6274")}${huis(1290,190,340,"#4b3a35")}${pui(1290,190,"#7d2a35")}
- ${huis(500,440,390,"#8b4835","plat")}<rect x="500" y="70" width="440" height="390" fill="url(#steen)"/>
- <rect x="500" y="262" width="440" height="58" fill="#0f0b0a"/><text x="720" y="304" text-anchor="middle" font-family="Limelight,serif" font-size="38" fill="${L?"#ffd98f":"#d9ab55"}">Kapsalon A-Klasse</text>
- <rect x="508" y="320" width="424" height="140" fill="#17110f"/>
- <rect x="520" y="328" width="238" height="124" fill="${ruit}"/>${stoel(572)}${stoel(640)}${stoel(708)}<path d="M600 328v124M680 328v124" stroke="#17110f" stroke-width="0"/>
- <rect x="852" y="328" width="68" height="124" fill="${ruit}"/>
- <rect x="770" y="328" width="70" height="132" fill="${glas}" stroke="#17110f" stroke-width="8"/><rect x="826" y="388" width="5" height="26" fill="#17110f"/>
- <rect x="782" y="350" width="42" height="24" rx="3" fill="${L?"#2f6b45":"#8a1c2a"}"/><text x="803" y="367" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="13" fill="#fff">${L?"Open":"Dicht"}</text>
- ${L?'<ellipse cx="720" cy="430" rx="420" ry="190" fill="url(#gloed)"/>':""}
- <rect x="478" y="322" width="16" height="7" rx="3" fill="#d9ab55"/><rect x="476" y="329" width="20" height="78" fill="url(#paal)"/><rect x="476" y="407" width="20" height="8" rx="3" fill="#d9ab55"/>
- <rect x="0" y="460" width="1440" height="100" fill="#2b303a"/><path d="M0 460h1440" stroke="#4b525f" stroke-width="6"/><path d="M0 506h1440" stroke="#1c2029" stroke-width="4"/>
- <path d="M772 460h66l36 100h-138z" fill="#8a1c2a"/><path d="M780 460l-30 100M830 460l30 100" stroke="#d9ab55" stroke-width="3"/></svg>`;
-})();
 lijst();som();
