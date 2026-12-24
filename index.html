@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Voorstel nieuwe website A-Klasse Kapsalon Beverwijk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="concept">Ontwerpvoorstel van Semih. Dit is niet de officiële website van A-Klasse Kapsalon.</div>
+<header><div class="wrap">
+ <a class="brand" href="#top">A-Klasse</a>
+ <nav aria-label="Hoofdmenu"><a href="#behandelingen">Behandelingen</a><a href="#fade">Kies je fade</a><a href="#prijzen">Prijzen</a><a href="#bezoek">Bezoek</a></nav>
+ <a class="btn gold" href="#prijzen">Afspraak maken</a>
+</div></header>
+<main id="top">
+<div class="hero">
+ <canvas id="wall" aria-hidden="true"></canvas>
+ <div class="wrap hero-text">
+  <h1>Strak de deur uit, elke dag tot negen uur</h1>
+  <p>Kapsalon op de Breestraat in Beverwijk voor heren, dames en kinderen. Ook voor je baard, nagels en ontharing.</p>
+  <div class="acts"><a class="btn gold" href="#prijzen">Kies je behandeling</a><a class="btn line" href="tel:+31657775000">Bel 06 57 77 50 00</a></div>
+ </div>
+ <button class="pause" id="pause" type="button">Stop beweging</button>
+</div>
+
+<section id="behandelingen" class="depts"><div class="wrap">
+ <h2>Vier vakken, één adres</h2>
+ <div class="panels" id="panels"></div>
+</div></section>
+
+<section id="fade" class="fade"><div class="wrap fade-grid">
+ <div class="stage"><canvas id="head" width="1040" height="1160" role="img" aria-label="Voorbeeld van je kapsel van achteren"></canvas></div>
+ <div>
+  <h2>Laat zien hoe je hem wilt</h2>
+  <p class="lead">Stel je fade in en stuur hem mee met je afspraak. Dan weet de kapper precies wat je bedoelt.</p>
+  <fieldset><legend>Fade</legend><div class="seg" id="f-hoogte"></div></fieldset>
+  <fieldset><legend>Bovenkant</legend><div class="seg" id="f-top"></div></fieldset>
+  <fieldset><legend>Haarkleur in het voorbeeld</legend><div class="seg" id="f-kleur"></div></fieldset>
+  <button class="btn gold" id="f-add" type="button">Zet in mijn afspraak</button>
+  <p class="ok" id="f-ok" role="status"></p>
+ </div>
+</div></section>
+
+<section id="prijzen" class="prices"><div class="wrap">
+ <h2>Prijzen en afspraak</h2>
+ <p class="lead">Vink aan wat je wilt. Je ziet meteen wat het kost en stuurt je aanvraag via WhatsApp.</p>
+ <div class="book">
+  <div><div class="tabs" role="tablist" aria-label="Soort behandeling" id="tabs"></div><div id="list" role="tabpanel"></div></div>
+  <form class="ticket" id="ticket" novalidate>
+   <h3>Jouw afspraak</h3>
+   <div id="sum" aria-live="polite"></div>
+   <div class="f">
+    <label class="w">Naam<input id="naam" autocomplete="given-name"></label>
+    <label>Dag<select id="dag"></select></label>
+    <label>Tijd<select id="tijd"></select></label>
+   </div>
+   <p class="err" id="err" role="alert" hidden></p>
+   <button class="btn dark" type="submit">Open in WhatsApp</button>
+   <p class="note">Je afspraak staat pas vast als de kapsalon hem bevestigt. Zonder afspraak binnenlopen kan ook, maar een afspraak gaat voor.</p>
+  </form>
+ </div>
+</div></section>
+
+<section id="bezoek" class="visit">
+ <div class="wrap visit-top">
+  <div><h2>Breestraat 170</h2><p class="lead" id="status"></p></div>
+  <div class="acts"><a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Breestraat+170+Beverwijk">Plan je route</a><a class="btn line" href="tel:+31657775000">Bel de kapsalon</a></div>
+ </div>
+ <div class="street" id="street"></div>
+ <div class="wrap places">
+  <div><h3>Beverwijk</h3><p>Breestraat 170, 1941 EN<br>Elke dag 9:00 tot 21:00<br><a href="tel:+31657775000">06 57 77 50 00</a></p></div>
+  <div><h3>Niedorp</h3><p>Trambaan 83A, 1733 AX<br>Ma t/m do en za 9:00 tot 18:00<br>Vr 9:00 tot 21:00, zo gesloten<br><a href="tel:+31628823633">06 28 82 36 33</a></p></div>
+  <div><h3>Den Haag</h3><p>Hengelolaan 399, 2545 JN<br>Ma 10:00 tot 21:00<br>Di t/m zo 10:00 tot 22:00<br><a href="tel:+31644401818">06 44 40 18 18</a></p></div>
+ </div>
+ <p class="wrap holiday">Op feestdagen kunnen de tijden anders zijn. Bel even voor je komt.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>A-Klasse Kapsalon, sinds 2006</span><a href="mailto:info@aklasse-kapsalon.nl">info@aklasse-kapsalon.nl</a><a href="https://www.instagram.com/aklasse_beverwijk" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@aklasse_kapsalon" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61576337717674" target="_blank" rel="noopener">Facebook</a></div></footer>
+<div class="bar" id="bar"><span id="barsum"></span><a class="btn dark" href="#ticket">Naar afspraak</a></div>
+<script src="app.js"></script>
+</body>
+</html>
