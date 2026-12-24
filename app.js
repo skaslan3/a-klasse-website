@@ -26,14 +26,14 @@ PANEEL.forEach(([naam,id,w,h,extra])=>{
 
 /* ==== KAPSELS: naam, foto, uitsnede, soort, nummer in de prijslijst (0 = eerste) ==== */
 const KAPSELS=[
- ["Kuif met fade en baard","1630827020718-3433092696e7",zoom(.5,.36,1.2),"Heren",2],
- ["Kort met taper","1772442088712-df1780cbb709",zoom(.45,.36,1.6),"Heren",0],
- ["Hoge fade met lijnen","1568339434343-2a640a1a9946",zoom(.45,.36,1.1),"Heren",0],
- ["Lang en naar achteren","1774294067490-b7e2a5964cf5",zoom(.5,.36,1.7),"Heren",0],
- ["Korte bob","1525614686090-7a3108e3758e",zoom(.42,.5,1.6),"Dames",0],
- ["Lang met highlights","1554519934-e32b1629d9ee",zoom(.5,.5,1.15),"Dames",7],
- ["Balayage","1605980766335-d3a41c7332a1",zoom(.5,.5,1.1),"Dames",9],
- ["Lange golven","1638064432604-8da1fc75de09",zoom(.45,.42,1.15),"Dames",3]];
+ ["Zijscheiding met fade en baard","1635273051937-a0ddef9573b6",zoom(.77,.61,2.1),"Heren",2],
+ ["Kuif met hoge fade","1598524374912-6b0b0bab43dd",zoom(.66,.66,1.9),"Heren",0],
+ ["Kort met skin fade","1589985494639-69e60c82cab2",zoom(.58,.44,1.6),"Heren",0],
+ ["Naar achteren met lage fade","1672642150228-3fcd5826ec26",zoom(.42,.4,1.15),"Heren",0],
+ ["Strakke bob","1779350676620-fde279b1d023",zoom(.42,.62,1.05),"Dames",0],
+ ["Lang en steil","1711274094763-ff442e4719ef",zoom(.42,.35,1.1),"Dames",0],
+ ["Lange krullen","1701978224283-65a54a3d01fc",zoom(.48,.68,1.7),"Dames",3],
+ ["Slag met de krultang","1560869713-7d0a29430803",zoom(.62,.54,1.35),"Dames",3]];
 let look=0,wens="",eigen=null;
 $("looks").innerHTML=["Heren","Dames"].map(g=>`<fieldset><legend>${g}</legend><div class="thumbs">${KAPSELS.map((k,i)=>k[3]===g?`<label><input type="radio" name="kapsel" value="${i}" ${i===0?"checked":""}><img src="${foto(k[1],300,360,k[2])}" alt="" loading="lazy"><span>${k[0]}</span></label>`:"").join("")}</div></fieldset>`).join("");
 function toon(){const[n,id,z,g,d]=KAPSELS[look],[dn,p]=DIENSTEN[g][d];
