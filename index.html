@@ -11,18 +11,17 @@
 <div class="concept">Ontwerpvoorstel van Semih. Dit is niet de officiële website van A-Klasse Kapsalon.</div>
 <header><div class="wrap">
  <a class="brand" href="#top">A-Klasse</a>
- <nav aria-label="Hoofdmenu"><a href="#behandelingen">Behandelingen</a><a href="#fade">Kies je fade</a><a href="#prijzen">Prijzen</a><a href="#bezoek">Bezoek</a></nav>
+ <nav aria-label="Hoofdmenu"><a href="#behandelingen">Behandelingen</a><a href="#kapsel">Kies je kapsel</a><a href="#prijzen">Prijzen</a><a href="#bezoek">Bezoek</a></nav>
  <a class="btn gold" href="#prijzen">Afspraak maken</a>
 </div></header>
 <main id="top">
 <div class="hero">
- <canvas id="wall" aria-hidden="true"></canvas>
+ <img class="hero-img" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&amp;fit=crop&amp;q=75&amp;w=1400&amp;h=1500" alt="Kapper knipt een man met baard en strakke fade met schaar en kam" fetchpriority="high">
  <div class="wrap hero-text">
   <h1>Strak de deur uit, elke dag tot negen uur</h1>
   <p>Kapsalon op de Breestraat in Beverwijk voor heren, dames en kinderen. Ook voor je baard, nagels en ontharing.</p>
   <div class="acts"><a class="btn gold" href="#prijzen">Kies je behandeling</a><a class="btn line" href="tel:+31657775000">Bel 06 57 77 50 00</a></div>
  </div>
- <button class="pause" id="pause" type="button">Stop beweging</button>
 </div>
 
 <section id="behandelingen" class="depts"><div class="wrap">
@@ -30,16 +29,15 @@
  <div class="panels" id="panels"></div>
 </div></section>
 
-<section id="fade" class="fade"><div class="wrap fade-grid">
- <div class="stage"><canvas id="head" width="1040" height="1160" role="img" aria-label="Voorbeeld van je kapsel van achteren"></canvas></div>
+<section id="kapsel" class="looks"><div class="wrap looks-grid">
+ <figure class="look-big"><img id="look-img" src="" alt=""><figcaption><b id="look-naam"></b><span id="look-prijs"></span></figcaption></figure>
  <div>
-  <h2>Laat zien hoe je hem wilt</h2>
-  <p class="lead">Stel je fade in en stuur hem mee met je afspraak. Dan weet de kapper precies wat je bedoelt.</p>
-  <fieldset><legend>Fade</legend><div class="seg" id="f-hoogte"></div></fieldset>
-  <fieldset><legend>Bovenkant</legend><div class="seg" id="f-top"></div></fieldset>
-  <fieldset><legend>Haarkleur in het voorbeeld</legend><div class="seg" id="f-kleur"></div></fieldset>
-  <button class="btn gold" id="f-add" type="button">Zet in mijn afspraak</button>
-  <p class="ok" id="f-ok" role="status"></p>
+  <h2>Kies je kapsel</h2>
+  <p class="lead">Tik op een foto en stuur hem mee met je afspraak. Dan weet de kapper precies wat je bedoelt.</p>
+  <div id="looks"></div>
+  <button class="btn gold" id="look-add" type="button">Zet in mijn afspraak</button>
+  <p class="ok" id="look-ok" role="status"></p>
+  <p class="credit">Voorbeeldfoto's via Unsplash. Deze kapsels zijn niet bij A-Klasse gemaakt.</p>
  </div>
 </div></section>
 

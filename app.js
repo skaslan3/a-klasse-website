@@ -7,152 +7,44 @@ Ontharing:[["Wenkbrauwen",15],["Volledig gezicht en wenkbrauwen",30],["Bovenlip"
 const OPEN=9,DICHT=21,WHATSAPP="31657775000";
 
 const $=i=>document.getElementById(i),eur=n=>"€\u00a0"+n.toFixed(2).replace(".",",");
-const rustig=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ==== TEGELWAND ==== */
-const GLAZUUR={
- noot:["#2b1711","#321b14","#25130e","#3a2018"],rood:["#7c1826","#8a1c2a","#701421","#96253a"],
- blauw:["#4f6975","#5f7a86","#587380","#6b8792"],wit:["#e9eeec","#f7f9f8","#dfe6e4","#ffffff"],
- goud:["#c8923a","#d9ab55","#b98230","#e6bf70"],zwart:["#120c0a","#1b1310","#160f0c","#241914"],
- huid:["#d99f7c","#e3ad8b","#cf9270","#e8b797"]};
-const sprites={};
-function tegel(kleur,v,r){
- const k=kleur+v+"_"+r;if(sprites[k])return sprites[k];
- const c=document.createElement("canvas"),s=Math.ceil(r*2+2);c.width=c.height=s;const x=c.getContext("2d"),m=s/2;
- x.beginPath();x.arc(m,m,r-r*.045,0,7);x.fillStyle=GLAZUUR[kleur][v];x.fill();
- const d=kleur==="wit"?.16:.34;
- let g=x.createLinearGradient(0,m*.7,0,s);g.addColorStop(0,`rgba(0,0,0,${d})`);g.addColorStop(.4,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${d*.7})`);x.fillStyle=g;x.fill();
- x.save();x.clip();
- g=x.createRadialGradient(m-r*.32,m+r*.36,0,m-r*.32,m+r*.36,r*.55);g.addColorStop(0,`rgba(255,255,255,${kleur==="goud"?.6:.3})`);g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,s,s);
- x.restore();
- x.beginPath();x.arc(m,m,r-r*.1,.25,Math.PI-.25);x.strokeStyle="rgba(255,255,255,.2)";x.lineWidth=Math.max(1,r*.05);x.stroke();
- return sprites[k]=c;
-}
-/* tekeningen in een vlak van 100 x 100; elke kleur is een glazuur */
-const CODE={noot:"#0b2545",rood:"#f01020",blauw:"#1040f0",wit:"#20f0e0",goud:"#d0c010",zwart:"#107030",huid:"#a020c0"};
-const NAAM=Object.fromEntries(Object.entries(CODE).map(([k,v])=>[parseInt(v.slice(1),16),k]));
-const lijn=(x,k,w,p)=>{x.strokeStyle=CODE[k];x.lineWidth=w;x.lineCap="round";x.lineJoin="round";x.stroke(new Path2D(p))};
-const vlak=(x,k,p)=>{x.fillStyle=CODE[k];x.fill(new Path2D(p))};
-const BEELD={
- schaar(x){vlak(x,"wit","M46 55L70 3Q77 8 74 17L55 60Z");vlak(x,"wit","M54 55L30 3Q23 8 26 17L45 60Z");
-  lijn(x,"goud",7,"M47 56L37 69M53 56L63 69");lijn(x,"goud",7,"M29 69a12 13 0 1 0 .1 0M71 69a12 13 0 1 0 .1 0");vlak(x,"rood","M50 50a4 4 0 1 0 .1 0")},
- fohn(x){vlak(x,"rood","M30 14H62A20 20 0 0 1 62 54H30Z");vlak(x,"goud","M12 18L30 14V54L12 50Z");vlak(x,"wit","M62 24a10 10 0 1 0 .1 0");
-  vlak(x,"goud","M50 54H70L64 88H50Z");vlak(x,"wit","M53 62h9v8h-9z");lijn(x,"wit",4,"M57 88Q57 97 72 96T90 88")},
- lak(x){vlak(x,"zwart","M40 4H60L63 44H37Z");vlak(x,"goud","M37 42H63V50H37Z");vlak(x,"rood","M32 50H68Q80 54 80 66V86Q80 96 70 96H30Q20 96 20 86V66Q20 54 32 50Z");vlak(x,"wit","M28 64H36V86H28Z")},
- wax(x){vlak(x,"wit","M20 46H80V84Q80 96 68 96H32Q20 96 20 84Z");vlak(x,"goud","M16 38H84V52H16Z");vlak(x,"rood","M20 64H80V80H20Z");
-  lijn(x,"huid",9,"M56 36L76 6");vlak(x,"goud","M46 38Q50 22 62 24L66 38Z")},
- kam(x){vlak(x,"goud","M10 24H90V44H10Z");for(let i=0;i<8;i++)vlak(x,"goud",`M${10+i*10.7} 40h5.4v36h-5.4z`)}
-};
-class Wand{
- constructor(cv,grond,beeld,opt={}){Object.assign(this,{cv,x:cv.getContext("2d"),grond,beeld,opt,px:null});this.maat();new ResizeObserver(()=>this.maat()).observe(cv)}
- maat(){
-  const b=this.cv.getBoundingClientRect();if(!b.width)return;
-  const dpr=Math.min(devicePixelRatio||1,2);this.b=b.width;this.h=b.height;this.cv.width=b.width*dpr;this.cv.height=b.height*dpr;this.dpr=dpr;
-  this.r=this.opt.hero?(b.width<700?10:14.5):Math.max(7.5,Math.min(b.width,b.height)/38);
-  this.kol=Math.ceil(b.width/this.r/2)+2;this.rij=Math.ceil(b.height/this.r)+2;
-  this.t=[];for(let j=this.rij-1;j>=-1;j--)for(let i=-1;i<this.kol;i++){const cx=i*2*this.r+(j&1?this.r:0),cy=j*this.r;this.t.push({cx,cy,v:(i*7+j*13+((i*j)&3)+99)&3,k:this.grond,n:null,s:0})}
-  this.kleuren(this.beeld).forEach((k,i)=>this.t[i].k=k);this.teken();
- }
- kleuren(naam){
-  const c=document.createElement("canvas"),w=c.width=Math.ceil(this.b),h=c.height=Math.ceil(this.h),x=c.getContext("2d",{willReadFrequently:true});
-  let m,ox,oy;
-  if(this.opt.hero){if(w<900){m=Math.min(300,w*.8);ox=(w-m)/2;oy=20}else{m=Math.min(h*.84,w*.5);ox=w-m-Math.max(10,(w-1340)/2);oy=(h-m)/2}}
-  else{m=w>h*1.3?h*.94:Math.min(w*.8,(h-96)*.92);ox=w>h*1.3?w-m-w*.06:(w-m)/2;oy=w>h*1.3?h*.03:(h-88-m)/2}
-  x.translate(ox,oy);x.scale(m/100,m/100);BEELD[naam](x);
-  const d=x.getImageData(0,0,w,h).data;
-  return this.t.map(t=>{const X=Math.round(t.cx),Y=Math.round(t.cy+this.r*.45);
-   /* randpixels zijn een mengkleur: kijk dan naar de buren */
-   for(const[a,b]of[[0,0],[0,2],[2,0],[-2,0],[0,-2],[0,4],[4,0],[-4,0]]){const px=X+a,py=Y+b;if(px<0||py<0||px>=w||py>=h)continue;const q=(py*w+px)*4;if(d[q+3]===0)return this.grond;const k=NAAM[d[q]<<16|d[q+1]<<8|d[q+2]];if(d[q+3]===255&&k)return k}
-   return this.grond});
- }
- naar(naam){
-  this.beeld=naam;const k=this.kleuren(naam),nu=performance.now();
-  if(rustig){this.t.forEach((t,i)=>t.k=k[i]);return this.teken()}
-  this.t.forEach((t,i)=>{if(k[i]!==t.k||(i%17===0)){t.n=k[i];t.s=nu+(t.cx+t.cy*.6)*.75+Math.random()*120}});this.loop();
- }
- golf(){if(rustig)return;const nu=performance.now();this.t.forEach(t=>{if(!t.n){t.n=t.k;t.s=nu+(t.cx+t.cy)*.8}});this.loop()}
- loop(){if(this.raf)return;const f=()=>{this.raf=0;if(this.teken())this.raf=requestAnimationFrame(f)};this.raf=requestAnimationFrame(f)}
- teken(){
-  const{x,r,dpr}=this,nu=performance.now(),D=380;let bezig=false;
-  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#0e0806";x.fillRect(0,0,this.b,this.h);
-  const R=Math.round(r*dpr);
-  for(const t of this.t){let sy=1,k=t.k;
-   if(t.n){const p=(nu-t.s)/D;if(p>=1){t.k=k=t.n;t.n=null}else{bezig=true;if(p>0){sy=Math.max(.04,Math.abs(Math.cos(p*Math.PI)));if(p>.5)k=t.n}}}
-   x.drawImage(tegel(k,t.v,R),t.cx-r,t.cy-r+r*2*(1-sy)*.5,r*2,r*2*sy)}
-  if(this.opt.hero){
-   const g=this.b<900?x.createLinearGradient(0,250,0,370):x.createLinearGradient(0,0,this.b*.62,0);
-   if(this.b<900){g.addColorStop(0,"rgba(38,20,15,0)");g.addColorStop(1,"rgba(38,20,15,.93)")}else{g.addColorStop(0,"rgba(38,20,15,.9)");g.addColorStop(.6,"rgba(38,20,15,.72)");g.addColorStop(1,"rgba(38,20,15,0)")}
-   x.fillStyle=g;x.fillRect(0,0,this.b,this.h)}
-  if(this.px){const g=x.createRadialGradient(this.px[0],this.px[1],0,this.px[0],this.px[1],280);g.addColorStop(0,"rgba(255,214,140,.34)");g.addColorStop(1,"rgba(255,214,140,0)");x.globalCompositeOperation="lighter";x.fillStyle=g;x.fillRect(0,0,this.b,this.h);x.globalCompositeOperation="source-over"}
-  return bezig;
- }
-}
-const wand=new Wand($("wall"),"noot","schaar",{hero:true}),reeks=["schaar","fohn","lak","kam"];let nr=0,loopt=!rustig,zicht=true;
-const hero=document.querySelector(".hero");
-hero.onpointermove=e=>{if(e.pointerType==="touch")return;const b=hero.getBoundingClientRect();wand.px=[e.clientX-b.left,e.clientY-b.top];wand.loop()};
-hero.onpointerleave=()=>{wand.px=null;wand.loop()};
-new IntersectionObserver(e=>zicht=e[0].isIntersecting).observe(hero);
-setInterval(()=>{if(loopt&&zicht&&!document.hidden)wand.naar(reeks[nr=(nr+1)%reeks.length])},5000);
-if(rustig)$("pause").hidden=true;
-$("pause").onclick=()=>{loopt=!loopt;$("pause").textContent=loopt?"Stop beweging":"Start beweging"};
+/* ==== FOTO'S: vervang de ids hieronder door eigen foto's zodra die er zijn ==== */
+const foto=(id,w,h,extra="")=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=75&w=${w}&h=${h}${extra}`;
+const zoom=(x,y,z)=>`&crop=focalpoint&fp-x=${x}&fp-y=${y}&fp-z=${z}`;
 
-/* ==== PANELEN ==== */
-const PANEEL=[["Heren","rood","schaar"],["Dames","blauw","fohn"],["Nagels","wit","lak"],["Ontharing","noot","wax"]];
-
-PANEEL.forEach(([naam,grond,beeld])=>{
+const PANEEL=[
+ ["Heren","1599011176306-4a96f1516d4d",900,1200,"",""],
+ ["Dames","1629397685944-7073f5589754",1300,620,"",""],
+ ["Nagels","1618606679166-7f313aa5b26f",700,620,zoom(.52,.42,1.25),""],
+ ["Ontharing","1519415387722-a1c3bbef716c",700,620,"",""]];
+PANEEL.forEach(([naam,id,w,h,extra])=>{
  const b=document.createElement("button");b.type="button";b.className="panel";
  const v=Math.min(...DIENSTEN[naam].map(d=>d[1]));
- b.innerHTML=`<canvas aria-hidden="true"></canvas><span><b>${naam}</b>${DIENSTEN[naam].length} behandelingen, vanaf ${eur(v)}</span>`;
- $("panels").append(b);const w=new Wand(b.firstChild,grond,beeld);
- b.onpointerenter=()=>w.golf();b.onclick=()=>{tab=naam;lijst();$("prijzen").scrollIntoView()};
+ b.innerHTML=`<img src="${foto(id,w,h,extra)}" alt="" loading="lazy"><span><b>${naam}</b>${DIENSTEN[naam].length} behandelingen, vanaf ${eur(v)}</span>`;
+ $("panels").append(b);b.onclick=()=>{tab=naam;lijst();$("prijzen").scrollIntoView()};
 });
 
-/* ==== FADE ==== */
-const kies={hoogte:"Midden",top:"Middel",kleur:"Zwart"};
-const OPTIES={hoogte:["Geen","Laag","Midden","Hoog"],top:["Kort","Middel","Lang"],kleur:["Zwart","Bruin","Blond"]};
-const HAAR={Zwart:[[22,16,15],[48,37,33]],Bruin:[[58,32,18],[116,70,42]],Blond:[[140,98,48],[222,180,112]]};
-for(const k in OPTIES){$("f-"+k).innerHTML=OPTIES[k].map(o=>`<label><input type="radio" name="${k}" value="${o}" ${kies[k]===o?"checked":""}><span>${k==="kleur"?`<i style="background:rgb(${HAAR[o][1]})"></i>`:""}${o}</span></label>`).join("");
- $("f-"+k).onchange=e=>{kies[k]=e.target.value;$("f-ok").textContent="";hoofd()}}
-function hoofd(){
- const x=$("head").getContext("2d");x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,520,580);
- let q=11;const R=()=>(q=q*16807%2147483647)/2147483647;
- const P=s=>new Path2D(s);
- // nek
- let g=x.createLinearGradient(170,0,350,0);g.addColorStop(0,"#9a6448");g.addColorStop(.3,"#cf9672");g.addColorStop(.62,"#d8a27e");g.addColorStop(1,"#94603f");
- x.fillStyle=g;x.fill(P("M186 330C188 400 184 430 150 462L260 520L370 462C336 430 332 400 334 330Z"));
- x.strokeStyle="rgba(110,62,40,.35)";x.lineWidth=3;x.stroke(P("M240 408C238 430 236 445 230 458M280 408C282 430 284 445 290 458"));
- // oren
- for(const s of[1,-1]){x.save();x.translate(260,0);x.scale(s,1);g=x.createLinearGradient(118,0,152,0);g.addColorStop(0,"#a96d4e");g.addColorStop(1,"#d79b77");x.fillStyle=g;
-  x.fill(P("M116 236C126 214 150 214 151 238C152 262 142 280 134 296C128 308 116 306 114 292Z"));x.strokeStyle="rgba(100,52,32,.55)";x.lineWidth=2.5;x.stroke(P("M122 240C130 228 142 230 141 244C140 262 134 274 127 288"));x.restore()}
- // schedel
- const schedel=P("M260 62C176 62 134 122 136 206C138 268 150 322 184 356C206 376 314 376 336 356C370 322 382 268 384 206C386 122 344 62 260 62Z");
- g=x.createRadialGradient(236,220,30,260,230,190);g.addColorStop(0,"#dda883");g.addColorStop(.65,"#c98f6b");g.addColorStop(1,"#8f5a3e");x.fillStyle=g;x.fill(schedel);
- // haar
- const start={Geen:392,Laag:352,Midden:312,Hoog:262}[kies.hoogte],bereik={Geen:14,Laag:62,Midden:92,Hoog:112}[kies.hoogte],lang={Kort:9,Middel:20,Lang:40}[kies.top],[a,b]=HAAR[kies.kleur];
- const half=y=>{const t=(y-62)/310;return t<.46?124*Math.sqrt(Math.max(0,1-((.46-t)/.46)**2)):124-52*((t-.46)/.54)**2.1};
- // schaduwlaag onder het haar
- x.save();x.clip(schedel);g=x.createLinearGradient(0,start,0,start-bereik);g.addColorStop(0,`rgba(${a},0)`);g.addColorStop(.35,`rgba(${a},.22)`);g.addColorStop(.7,`rgba(${a},.68)`);g.addColorStop(1,`rgba(${a},.96)`);x.fillStyle=g;x.fillRect(100,40,320,start-40);x.restore();
- x.lineCap="round";const n=15000;
- for(let i=0;i<n;i++){const u=i/n,y=374-u*312,w=half(y),px=(R()*2-1);const X=260+px*w,f=Math.min(1,Math.max(0,(start+16*px*px*(kies.hoogte==="Geen"?0:-1)-y)/bereik));
-  if(f<=0||R()>f*1.5+.12)continue;
-  const boven=Math.min(1,Math.max(0,(206-y)/110)),L=2+f*7+boven*boven*lang*(.7+R()*.5);
-  // haar loopt weg van de kruin (268,128)
-  let dx=X-268,dy=y-128;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const dr=.75*Math.exp(-l/70),ux=dx-dy*dr,uy=dy+dx*dr+.35;
-  const up=boven*(y<120?1:.25),ex=X+ux*L,ey=y+uy*L*(1-up)-up*L*.55;
-  const licht=Math.max(0,1-Math.hypot((X-222)/95,(y-128)/60)),m=Math.min(1,R()*.55+licht*.75);
-  x.strokeStyle=`rgba(${a.map((v,j)=>Math.round(v+(b[j]-v)*m+licht*26*R()))},${.3+f*.62})`;x.lineWidth=.8+f*1.1;
-  x.beginPath();x.moveTo(X,y);x.quadraticCurveTo(X+ux*L*.5,y+uy*L*.35-up*L*.4,ex,ey);x.stroke()}
- // kapmantel
- g=x.createLinearGradient(0,430,0,580);g.addColorStop(0,"#a32638");g.addColorStop(1,"#6d1320");x.fillStyle=g;x.fill(P("M166 436C120 462 40 470 6 580H514C480 470 400 462 354 436C322 466 198 466 166 436Z"));
- x.strokeStyle="rgba(50,5,12,.4)";x.lineWidth=4;for(const s of["M150 470C130 510 116 540 110 580","M206 476C196 516 192 546 192 580","M314 476C324 516 328 546 328 580","M370 470C390 510 404 540 410 580"])x.stroke(P(s));
- x.strokeStyle="#f1f4f3";x.lineWidth=13;x.stroke(P("M170 434C200 468 320 468 350 434"));
-}
-hoofd();
-let wens="";
-$("f-add").onclick=()=>{
- wens=`${kies.hoogte==="Geen"?"geen fade":"fade "+kies.hoogte.toLowerCase()}, bovenkant ${kies.top.toLowerCase()}`;
- if(![...gekozen.keys()].some(k=>k==="Heren0"||k==="Heren2"))gekozen.set("Heren0",{n:"Heren: knippen",p:DIENSTEN.Heren[0][1]});
- lijst();som();$("f-ok").textContent="Toegevoegd: knippen met "+wens+"."};
+/* ==== KAPSELS: naam, foto, uitsnede, soort, nummer in de prijslijst (0 = eerste) ==== */
+const KAPSELS=[
+ ["Kuif met fade en baard","1630827020718-3433092696e7",zoom(.5,.36,1.2),"Heren",2],
+ ["Kort met taper","1772442088712-df1780cbb709",zoom(.45,.36,1.6),"Heren",0],
+ ["Hoge fade met lijnen","1568339434343-2a640a1a9946",zoom(.45,.36,1.1),"Heren",0],
+ ["Lang en naar achteren","1774294067490-b7e2a5964cf5",zoom(.5,.36,1.7),"Heren",0],
+ ["Korte bob","1525614686090-7a3108e3758e",zoom(.42,.5,1.6),"Dames",0],
+ ["Lang met highlights","1554519934-e32b1629d9ee",zoom(.5,.5,1.15),"Dames",7],
+ ["Balayage","1605980766335-d3a41c7332a1",zoom(.5,.5,1.1),"Dames",9],
+ ["Lange golven","1638064432604-8da1fc75de09",zoom(.45,.42,1.15),"Dames",3]];
+let look=0,wens="",eigen=null;
+$("looks").innerHTML=["Heren","Dames"].map(g=>`<fieldset><legend>${g}</legend><div class="thumbs">${KAPSELS.map((k,i)=>k[3]===g?`<label><input type="radio" name="kapsel" value="${i}" ${i===0?"checked":""}><img src="${foto(k[1],300,360,k[2])}" alt="" loading="lazy"><span>${k[0]}</span></label>`:"").join("")}</div></fieldset>`).join("");
+function toon(){const[n,id,z,g,d]=KAPSELS[look],[dn,p]=DIENSTEN[g][d];
+ $("look-img").src=foto(id,1000,1200,z);$("look-img").alt="Voorbeeld: "+n.toLowerCase();
+ $("look-naam").textContent=n;$("look-prijs").textContent=`${dn}, ${eur(p)}`}
+$("looks").onchange=e=>{look=+e.target.value;$("look-ok").textContent="";toon()};
+toon();
+$("look-add").onclick=()=>{const[n,,,g,d]=KAPSELS[look],k=g+d,[dn,p]=DIENSTEN[g][d];
+ if(eigen&&eigen!==k)gekozen.delete(eigen);
+ if(!gekozen.has(k)){gekozen.set(k,{n:`${g}: ${dn[0].toLowerCase()+dn.slice(1)}`,p});eigen=k}
+ wens=n;tab=g;lijst();som();$("look-ok").textContent=`Toegevoegd: ${n.toLowerCase()}, ${eur(p)}.`};
 
 /* ==== PRIJZEN EN AFSPRAAK ==== */
 const gekozen=new Map();let tab="Heren";
@@ -167,7 +59,7 @@ const totaal=()=>[...gekozen.values()].reduce((a,x)=>a+x.p,0);
 function som(){
  const v=[...gekozen.values()];
  $("sum").innerHTML=(v.length?`<ul>${v.map(x=>`<li><span>${x.n}</span><span>${eur(x.p)}</span></li>`).join("")}</ul><div class="total"><span>Totaal</span><span>${eur(totaal())}</span></div>`:`<p class="empty">Kies eerst een behandeling uit de lijst.</p>`)+(wens?`<div class="wens">Kapsel: ${wens}<br><button type="button" id="wens-weg">Haal kapsel weg</button></div>`:"");
- if(wens)$("wens-weg").onclick=()=>{wens="";$("f-ok").textContent="";som()};
+ if(wens)$("wens-weg").onclick=()=>{wens="";$("look-ok").textContent="";som()};
  $("bar").classList.toggle("on",v.length>0);$("barsum").textContent=v.length+" gekozen, "+eur(totaal());$("err").hidden=true;
 }
 const nl=()=>{const o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>o[x.type]=+x.value);return o};

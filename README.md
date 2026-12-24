@@ -8,10 +8,12 @@ Open `index.html` in je browser. Er is geen installatie nodig.
 ## Bestanden
 - `index.html`: teksten en opbouw
 - `style.css`: vormgeving
-- `app.js`: prijzen (bovenaan), tegelwand, fade-kiezer, afspraak via WhatsApp en de straattekening
+- `app.js`: prijzen (bovenaan), foto's, kapselkiezer, afspraak via WhatsApp en de straattekening
 - `fonts/`: Archivo en Limelight (beide SIL Open Font License)
 
 ## Bij akkoord aanpassen
 1. Haal de balk `.concept` en de `noindex`-regel uit `index.html`.
 2. Laat de kapsalon alle prijzen controleren. Ze komen uit hun boekingsmenu van december 2026.
-3. Voeg hun logo en foto's toe als ze daar toestemming voor geven.
+3. Vervang de Unsplash-voorbeeldfoto's door eigen foto's (bovenaan `app.js` en de hero in `index.html`). Voeg hun logo en foto's toe als ze daar toestemming voor geven.
+
+De foto's worden rechtstreeks van Unsplash geladen (Unsplash License), dus de site heeft internet nodig.
